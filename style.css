@@ -1,0 +1,414 @@
+:root {
+  --bg: #0a0a1a;
+  --track: #111128;
+  --lane: #1a1a3a;
+  --neon-green: #00ff88;
+  --neon-pink: #ff2d78;
+  --neon-blue: #00cfff;
+  --neon-yellow: #ffe600;
+  --neon-purple: #bf5fff;
+  --text: #e8e8ff;
+  --dim: #4a4a7a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  font-family: 'Exo 2', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Starfield background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 55%, rgba(255,255,255,0.2) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, var(--neon-green), var(--neon-blue), var(--neon-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(0,255,136,0.4));
+}
+
+header p {
+  margin-top: 0.4rem;
+  color: var(--dim);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── Today banner ── */
+.today-banner {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--dim);
+  letter-spacing: 0.06em;
+  padding-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Stats bar ── */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 0.2rem 1rem 1rem;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+.stat { text-align: center; }
+
+.stat-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--neon-blue);
+  text-shadow: 0 0 14px rgba(0,207,255,0.5);
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Add Habit Form ── */
+.add-section {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem 1rem;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+.add-section input {
+  background: var(--lane);
+  border: 1px solid var(--dim);
+  border-radius: 8px;
+  padding: 0.7rem 1.2rem;
+  color: var(--text);
+  font-family: 'Exo 2', sans-serif;
+  font-size: 0.95rem;
+  width: 260px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+#goalInput { width: 110px; }
+
+.add-section input:focus {
+  border-color: var(--neon-green);
+  box-shadow: 0 0 12px rgba(0,255,136,0.25);
+}
+
+.add-section input::placeholder { color: var(--dim); }
+
+.btn-add {
+  background: linear-gradient(135deg, var(--neon-green), #00bfff);
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.4rem;
+  color: #000;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 0 16px rgba(0,255,136,0.3);
+}
+
+.btn-add:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 28px rgba(0,255,136,0.55);
+}
+
+/* ── Race Tracks Container ── */
+.tracks {
+  padding: 0.5rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--dim);
+  font-size: 1.05rem;
+}
+
+.empty-state .icon { font-size: 3rem; margin-bottom: 0.8rem; }
+
+/* ── Habit Card ── */
+.habit-card {
+  background: var(--track);
+  border-radius: 14px;
+  padding: 1rem 1.2rem 1.2rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Coloured top border per card */
+.habit-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--car-color, var(--neon-green));
+  opacity: 0.7;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.habit-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--car-color, var(--neon-green));
+  text-shadow: 0 0 10px var(--car-color, var(--neon-green));
+}
+
+.card-right {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.streak-badge {
+  background: rgba(255,230,0,0.1);
+  border: 1px solid var(--neon-yellow);
+  border-radius: 20px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  color: var(--neon-yellow);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.btn-check {
+  background: var(--lane);
+  border: 1px solid var(--car-color, var(--neon-green));
+  border-radius: 8px;
+  color: var(--car-color, var(--neon-green));
+  font-size: 0.78rem;
+  font-family: 'Orbitron', monospace;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+  letter-spacing: 0.04em;
+}
+
+.btn-check:hover {
+  background: var(--car-color, var(--neon-green));
+  color: #000;
+  box-shadow: 0 0 14px var(--car-color, var(--neon-green));
+  transform: scale(1.05);
+}
+
+.btn-check:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  color: var(--dim);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.15s;
+  padding: 0.2rem;
+  line-height: 1;
+}
+
+.btn-delete:hover { color: var(--neon-pink); }
+
+/* ── Race Track ── */
+.track-road {
+  background: var(--lane);
+  border-radius: 40px;
+  height: 52px;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.07);
+  overflow: hidden;
+}
+
+/* Dashed centre line */
+.track-road::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 2px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.08) 0px,
+    rgba(255,255,255,0.08) 18px,
+    transparent 18px,
+    transparent 34px
+  );
+}
+
+/* Finish line */
+.finish-line {
+  position: absolute;
+  right: 0;
+  top: 0; bottom: 0;
+  width: 28px;
+  background: repeating-linear-gradient(
+    180deg,
+    #fff 0px, #fff 7px,
+    #000 7px, #000 14px
+  );
+  opacity: 0.18;
+  border-radius: 0 40px 40px 0;
+}
+
+/* Speed lines behind car */
+.speed-lines {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 14px;
+  background: linear-gradient(90deg, transparent, var(--car-color, var(--neon-green)));
+  opacity: 0;
+  border-radius: 4px;
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Car emoji — scaleX(-1) flips it to face right */
+.car {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) scaleX(-1);
+  font-size: 1.8rem;
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 8px var(--car-color, var(--neon-green)));
+  z-index: 2;
+  line-height: 1;
+}
+
+/* Progress label below track */
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
+.progress-label span:last-child {
+  color: var(--car-color, var(--neon-green));
+  font-weight: 600;
+}
+
+/* Winner overlay */
+.winner-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  border-radius: 14px;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  color: var(--neon-yellow);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 20px var(--neon-yellow);
+  animation: pulse 1s infinite alternate;
+  z-index: 5;
+  gap: 0.5rem;
+}
+
+.winner-overlay.show { display: flex; }
+
+@keyframes pulse {
+  from { text-shadow: 0 0 10px var(--neon-yellow); }
+  to   { text-shadow: 0 0 35px var(--neon-yellow), 0 0 60px rgba(255,230,0,0.4); }
+}
+
+/* ── Confetti ── */
+.confetti-wrap {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confetti-fall 2.2s ease-in forwards;
+  top: -20px;
+}
+
+@keyframes confetti-fall {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg) scale(0.4); opacity: 0; }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 3px; }

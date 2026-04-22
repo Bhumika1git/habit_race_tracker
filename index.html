@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Race Tracker 🏁</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <h1>🏁 HABIT RACE</h1>
+  <p>Every rep moves your car. Cross the finish line. Win the day.</p>
+</header>
+
+<div class="today-banner" id="todayBanner"></div>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num" id="statTotal">0</div>
+    <div class="stat-label">Total Habits</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statDone">0</div>
+    <div class="stat-label">Done Today</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" id="statWins">0</div>
+    <div class="stat-label">Races Won</div>
+  </div>
+</div>
+
+<div class="add-section">
+  <input type="text" id="habitInput" placeholder="Enter a habit (e.g. Meditate, Read...)" maxlength="30" />
+  <input type="number" id="goalInput" placeholder="Goal days" min="1" max="365" />
+  <button class="btn-add" onclick="addHabit()">+ ADD RACER</button>
+</div>
+
+<div class="tracks" id="tracks">
+  <div class="empty-state" id="emptyState">
+    <div class="icon">🏎️</div>
+    <div>No racers yet. Add a habit to start the race!</div>
+  </div>
+</div>
+
+<div class="confetti-wrap" id="confettiWrap"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
